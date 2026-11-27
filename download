@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets & local runtime state (NEVER commit)
+.env
+.env.*
+!.env.example
+account_config_A_*.json
+account_config_B_*.json
+*_state*.json
+*.csv
+orderbook_audit*.jsonl
+!sample_orderbook_audit.jsonl
+PAUSE*
+STOP*
+*.log
+
+# Wallet / CLI / Tunnel artifacts
+baw_b/
+baw_home_b/
+node_modules/
+*.bat
+*.vbs
+*.cmd
+cloudflared*
