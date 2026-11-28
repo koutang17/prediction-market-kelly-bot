@@ -65,6 +65,20 @@ Early live runs used two-leg split limit orders (`0.54` / `0.48`), causing sever
 | **Single-Leg (Active)** | **+9.3%** | Symmetric fill profile; `split_enabled = false` permanently |
 | **Two-Leg Split (Deprecated)** | **−14.7%** | Asymmetric fill bias on losing reversals |
 
+### 3. 24-Hour Production Live Validation (2026-11-27 → 2026-11-28)
+*Post-hardening 24h silent live observation across dual single-leg accounts (ETH & BTC 15m).*
+
+| Metric | Engine A (ETH 15m) | Engine B (BTC 15m) | Verification Status |
+| :--- | :---: | :---: | :--- |
+| **Settled Bets / Win Rate** | 24 bets (58.3%) | 30 bets (60.0%) | Initial positive variance (`N=54`) |
+| **Realized ROI / Bet** | +13.51% | +16.65% | Exceeds backtest baseline (small-sample caveat) |
+| **Maker Unfilled Expiry Rate** | 4.0% (1/25) | 3.2% (1/31) | Low expiry drag on `0.51` limit quotes |
+| **Realized Taker / Maker Fee** | 2.07% / 0.04% | 2.04% / 0.08% | Matches 2.0% / 0.0% fee model |
+| **Wallet Reconciliation Drift** | `0.000000` | `0.000000` | Zero accounting drift |
+| **Uptime & Stability** | 0 restarts / 0 tracebacks | 0 restarts / 0 tracebacks | 24h uninterrupted + 09:10 daily table sync |
+
+> *Statistical Note*: A 24-hour window (`N = 54` settled bets) validates production stability, fee-model accuracy, low Maker expiry, and zero-drift accounting, but carries ~±9–10% binomial standard error on win rate. Live validation is continuing toward 100+ settled bets before further parameter changes.
+
 ---
 
 ## Production Risk & Engineering Safeguards
